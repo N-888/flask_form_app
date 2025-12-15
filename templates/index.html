@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Указываем язык страницы - русский -->
+<html lang="ru">
+<head>
+    <!-- Кодировка страницы - UTF-8 для поддержки русских символов -->
+    <meta charset="UTF-8">
+
+    <!-- Настройки для корректного отображения на мобильных устройствах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Подключаем Bootstrap 5 для стилизации -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Заголовок страницы в браузере -->
+    <title>Анкета пользователя</title>
+
+    <!-- Дополнительные стили для кастомизации -->
+    <style>
+        /* Добавляем отступы сверху для контейнера */
+        .container {
+            margin-top: 30px;
+        }
+
+        /* Стили для карточек с данными пользователей */
+        .user-card {
+            margin-bottom: 20px;
+            border-left: 4px solid #0d6efd; /* Синяя полоса слева */
+            transition: transform 0.3s; /* Анимация при наведении */
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px); /* Поднимаем карточку при наведении */
+        }
+
+        /* Стили для заголовков внутри карточек */
+        .user-name {
+            color: #0d6efd; /* Синий цвет для имени */
+        }
+    </style>
+</head>
+<body>
+    <!-- Основной контейнер Bootstrap с отступами -->
+    <div class="container">
+        <!-- Заголовок страницы -->
+        <h1 class="text-center mb-4">📝 Анкета пользователя</h1>
+
+        <!-- Карточка с формой -->
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Заполните анкету</h4>
+            </div>
+            <div class="card-body">
+                <!--
+                Форма для ввода данных:
+                - action="/" - данные отправляются на текущую страницу
+                - method="POST" - используем POST метод для отправки
+                -->
+                <form action="/" method="POST">
+                    <!-- Поле для ввода имени -->
+                    <div class="mb-3">
+                        <!-- Метка для поля ввода -->
+                        <label for="name" class="form-label">Имя:</label>
+                        <!--
+                        Текстовое поле ввода:
+                        - type="text" - тип поля (текстовый)
+                        - id="name" - уникальный идентификатор для связи с label
+                        - name="name" - имя поля для обработки на сервере
+                        - class="form-control" - класс Bootstrap для стилизации
+                        - required - обязательное поле
+                        - placeholder - текст-подсказка
+                        -->
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Введите ваше имя">
+                    </div>
+
+                    <!-- Поле для ввода города -->
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Город:</label>
+                        <input type="text" class="form-control" id="city" name="city" required placeholder="Введите ваш город">
+                    </div>
+
+                    <!-- Поле для ввода хобби -->
+                    <div class="mb-3">
+                        <label for="hobby" class="form-label">Хобби:</label>
+                        <input type="text" class="form-control" id="hobby" name="hobby" required placeholder="Ваши увлечения">
+                    </div>
+
+                    <!-- Поле для ввода возраста -->
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Возраст:</label>
+                        <input type="number" class="form-control" id="age" name="age" required placeholder="Ваш возраст" min="1" max="120">
+                    </div>
+
+                    <!-- Кнопка отправки формы -->
+                    <button type="submit" class="btn btn-primary">Отправить анкету</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Секция для отображения введенных данных -->
+        {% if users %}
+            <!-- Если есть данные о пользователях, отображаем их -->
+            <h2 class="mb-4">📊 Введенные данные:</h2>
+
+            <!-- Контейнер для карточек с данными -->
+            <div class="row">
+                <!--
+                Jinja2 цикл для перебора всех пользователей
+                users - список, переданный из Python кода
+                user - текущий элемент списка (словарь с данными)
+                -->
+                {% for user in users %}
+                <div class="col-md-6">
+                    <!-- Карточка с данными одного пользователя -->
+                    <div class="card user-card shadow-sm">
+                        <div class="card-body">
+                            <!--
+                            Выводим данные пользователя:
+                            {{ user.name }} - подставляем значение из словаря
+                            -->
+                            <h5 class="card-title user-name">{{ user.name }}</h5>
+                            <p class="card-text">
+                                <!-- Иконка города -->
+                                <strong>🏙️ Город:</strong> {{ user.city }}<br>
+                                <!-- Иконка хобби -->
+                                <strong>🎯 Хобби:</strong> {{ user.hobby }}<br>
+                                <!-- Иконка возраста -->
+                                <strong>🎂 Возраст:</strong> {{ user.age }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Если данных нет, показываем сообщение -->
+            <div class="alert alert-info text-center">
+                <h5>Данных пока нет</h5>
+                <p class="mb-0">Заполните форму выше, чтобы увидеть данные здесь.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Подключаем JavaScript Bootstrap (необходим для некоторых компонентов) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
